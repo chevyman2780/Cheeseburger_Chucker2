@@ -14,6 +14,8 @@ internal abstract class Character : Entity
     public abstract int MaxHealth { get; } // abstract so that it won't compile if you forget to set it
     public int Health { get; protected set; }
 
+    public Vector2 Direction { get; protected set; }
+
     private readonly Dictionary<StatusEffect, double> _effects = new();
     private readonly List<StatusEffect> _expiredEffects = new();
 

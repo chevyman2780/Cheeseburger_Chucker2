@@ -12,7 +12,8 @@ internal class Controller
         if (keyboardState.IsKeyDown(key))
         {
             return true;
-        } else
+        } 
+        else
         {
             return false;
         }
@@ -26,7 +27,8 @@ internal class Controller
         {
             _keyboardPrev = keyboardState;
             return true;
-        } else
+        } 
+        else
         {
             _keyboardPrev = keyboardState;
             return false;

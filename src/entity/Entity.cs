@@ -17,7 +17,7 @@ internal abstract class Entity
     public Vector2 Position { get; protected set; }
     public int Width { get; protected set; }
     public int Height { get; protected set; }
-    public Rectangle Rect => new Rectangle((int)Position.X, (int)Position.Y, Width, Height);
+    public Rectangle Rect => new((int)Position.X, (int)Position.Y, Width, Height);
 
     public bool IsDead { get; protected set; } // check this to see if it should be removed from the scene
 

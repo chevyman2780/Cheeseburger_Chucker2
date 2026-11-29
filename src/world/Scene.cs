@@ -9,8 +9,8 @@ namespace Cheeseburger_Chucker2.src;
 internal class Scene
 {
     // entities includes the player, enemies, projectiles, powerups, anything like that on screen
-    private List<Entity> _entities = new List<Entity>();
-    private readonly List<Entity> _pendingAdd = new List<Entity>(); // add a queue so that it doesn't add a new entity while still going through _entities list
+    private List<Entity> _entities = [];
+    private readonly List<Entity> _pendingAdd = []; // add a queue so that it doesn't add a new entity while still going through _entities list
 
     private AssetManager _assetManager;
     private Rectangle _window;
@@ -30,7 +30,7 @@ internal class Scene
             entity.Update(dt);
 
             // remove any entities that go off screen (primarily projectiles to stop lag)
-            Rectangle cullComparisonRect = new Rectangle(0, 0, _window.Width, _window.Height); // remove X and Y coordinates from _window
+            Rectangle cullComparisonRect = new(0, 0, _window.Width, _window.Height); // remove X and Y coordinates from _window
             if (!entity.Rect.Intersects(cullComparisonRect))
             {
                 entity.Kill();
@@ -49,7 +49,7 @@ internal class Scene
         // add logic down here to randomly spawn powerups every 15-30 seconds
 
         if (_powerupTimer - dt < 0) _powerupTimer = 0;
-        if (_powerupTimer - dt > 0) _powerupTimer = _powerupTimer - dt;
+        if (_powerupTimer - dt > 0) _powerupTimer -= dt;
         if (_powerupTimer > 0) return;
 
         Speedboost speedboost = new(_assetManager);

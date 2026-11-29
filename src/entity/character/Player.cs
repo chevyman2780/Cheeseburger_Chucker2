@@ -9,14 +9,13 @@ namespace Cheeseburger_Chucker2.src;
 internal class Player : Character
 {
     public override string Tag => "player";
-    protected override float _movementSpeed => 150;
+    protected override float _movementSpeed => 250;
     public override int MaxHealth => 100;
 
     private readonly Controller _controller;
     private Rectangle _window;
 
     private string _facing;
-    public Vector2 Direction;
 
     private bool _firing; // is the player shooting or not shooting currently
 
@@ -54,28 +53,33 @@ internal class Player : Character
         Position = new Vector2(x, y);
     }
 
-    private void ProcessInput(Controller controller, double dt)
+    protected void ProcessInput(Controller controller, double dt)
     {
-        Vector2 direction = Vector2.Zero;
+        Direction = Vector2.Zero;
+
+        // Come up with something better later
+        Vector2 temporaryDirection = Vector2.Zero;
 
         if (controller.ReadMoveInput(Keys.D))
         {
-            direction.X = 1;
+            temporaryDirection += new Vector2(1, 0);
             _facing = "RIGHT";
         }
         if (controller.ReadMoveInput(Keys.A))
         {
-            direction.X = -1;
+            temporaryDirection += new Vector2(-1, 0);
             _facing = "LEFT";
         }
         if (controller.ReadMoveInput(Keys.S)) {
-            direction.Y = 1;
+            temporaryDirection += new Vector2(0, 1);
         }
         if (controller.ReadMoveInput(Keys.W)) {
-            direction.Y = -1;
+            temporaryDirection += new Vector2(0, -1);
         }
 
-        Move(direction, dt);
+        Direction = temporaryDirection;
+
+        Move(Direction, dt);
 
 
         if (_facing == "LEFT")
@@ -86,9 +90,6 @@ internal class Player : Character
         {
             _flippedHorizontally = false;
         }
-
-        Direction = direction;
-
 
         if (controller.ReadMoveInput(Keys.Space))
         {
@@ -103,6 +104,8 @@ internal class Player : Character
     private void Move(Vector2 direction, double dt)
     {
         if (direction == Vector2.Zero) return;
+
+        direction = Vector2.Normalize(direction);
 
         float speedMultiplier = 1;
         if (HasEffect(StatusEffect.Speedboost)) speedMultiplier = 2;
