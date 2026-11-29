@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GenerateBindings")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+76b7da330cff20b4c78d4da907bb14a42a7f307d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+da9c8c6d9fa4105d1cc0b1e4b912b4bc47175b93")]
 [assembly: System.Reflection.AssemblyProductAttribute("GenerateBindings")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GenerateBindings")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

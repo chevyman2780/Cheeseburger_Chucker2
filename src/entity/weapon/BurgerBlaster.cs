@@ -55,10 +55,17 @@ internal class BurgerBlaster : Gun
         if (_cooldown > 0) return;
 
         Vector2 velocity = Vector2.Zero;
-        if (!_player.IsFlippedHorizontally()) velocity = new Vector2(1, 0) * _muzzleVelocity;
-        if (_player.IsFlippedHorizontally()) velocity = new Vector2(-1, 0) * _muzzleVelocity;
+        if (_player.Direction == Vector2.Zero)
+        {
+            if (!_player.IsFlippedHorizontally()) velocity = new Vector2(1, 0) * _muzzleVelocity;
+            if (_player.IsFlippedHorizontally()) velocity = new Vector2(-1, 0) * _muzzleVelocity;
+        } 
+        else
+        {
+            velocity = _player.Direction * _muzzleVelocity;
+        }
 
-        Burger burger = new Burger(_assetManager, Position, velocity);
+        Burger burger = new(_assetManager, Position, velocity);
 
         _scene.AddEntity(burger);
 

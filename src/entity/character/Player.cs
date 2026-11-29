@@ -16,6 +16,8 @@ internal class Player : Character
     private Rectangle _window;
 
     private string _facing;
+    public Vector2 Direction;
+
     private bool _firing; // is the player shooting or not shooting currently
 
     public Player(AssetManager assetManager, Controller controller, Rectangle window)
@@ -84,6 +86,8 @@ internal class Player : Character
         {
             _flippedHorizontally = false;
         }
+
+        Direction = direction;
 
 
         if (controller.ReadMoveInput(Keys.Space))
